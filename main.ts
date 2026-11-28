@@ -1,4 +1,4 @@
-// Token Radar, model radar-2 (Node 22, standard library only).
+// Token Radar, model radar-3 (Node 22, standard library only).
 //
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), fits the
 // value curve from the snapshot's own live-token protocols, scores every rankable pre-token protocol,
@@ -82,8 +82,8 @@ function copyFiles(from: string, to: string): string[] {
 
 copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
 const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
-if (shots.length < 3) {
-  process.stderr.write(`token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view\n`);
+if (shots.length < 4) {
+  process.stderr.write(`token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 4, the board, a detail view, a filtered view and the live-token tab\n`);
   process.exit(1);
 }
 for (const name of shots) {
@@ -98,7 +98,7 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
-    `token radar: fitted log(mcap) = ${fit.intercept} + ${fit.slope} * log(TVL) over ${fit.fit_n} live-token protocols, R2 ${fit.r2}, leave-one-out median error x${fit.loo_median_factor}\n` +
+    `token radar: fitted log(mcap) = ${fit.intercept} + ${fit.slope} * log(TVL) over ${fit.fit_n} live-token protocols, R2 ${fit.r2}, full-model leave-one-out median error x${fit.full_loo_median_factor} (curve alone x${fit.loo_median_factor})\n` +
     `token radar: top row ${board[0].slug}: ${board[0].implied_value_usd} USD, band ${formatBand({ low: board[0].model.band_low_usd, high: board[0].model.band_high_usd })}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')}, ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );

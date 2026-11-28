@@ -76,6 +76,15 @@ tbody tr[data-selected="true"] { background: rgba(245, 185, 66, 0.1); }
 .model { padding: 18px 20px; margin-top: 16px; }
 .model h2 { margin: 0 0 6px; font-size: 18px; }
 .model p { color: var(--muted); margin: 6px 0; }
+.scatter { padding: 18px 20px; margin-top: 16px; }
+.scatter h2 { margin: 0 0 6px; font-size: 18px; }
+.scatter p { color: var(--muted); margin: 6px 0; }
+.scatter svg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.scatter .axis { stroke: var(--line); stroke-width: 1; }
+.scatter .curve { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.scatter .dot { fill: var(--teal); cursor: pointer; }
+.scatter .dot.watch { fill: var(--accent); }
+.scatter .dot:hover { stroke: var(--text); stroke-width: 1; }
 .formula { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-x: auto; white-space: nowrap; }
 .detail { width: min(680px, 94vw); max-height: 88vh; overflow: auto; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 0; }
 .detail::backdrop { background: rgba(4, 8, 18, 0.72); }
