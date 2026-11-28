@@ -21,7 +21,9 @@
 // On the 14 Nov 2026 snapshot the fit is log(mcap) = 6.96 + 0.52 * log(TVL) over 128 live-token
 // protocols, R^2 = 0.19, leave-one-out median error x3.4 in market cap. The fit is weak and the model
 // says so on the dashboard: market cap is noisy against TVL, so implied value is an estimate with a
-// wide band, never a price. No protocol name is ever special-cased: the same function scores every row.
+// wide band, never a price. Every row carries its band (implied / factor to implied x factor,
+// from the same leave-one-out error) so the dashboard shows the range, not just the point.
+// No protocol name is ever special-cased: the same function scores every row.
 
 /** The snapshot's protocol entry: exactly the ten fields the sealed input carries. */
 export interface SnapshotProtocol {
@@ -111,6 +113,8 @@ export interface BoardRow {
     growth_multiplier: number;
     maturity_multiplier: number;
     curve_value_usd: number;
+    band_low_usd: number;
+    band_high_usd: number;
     age_days: number | null;
   };
   farm_steps: string[];
@@ -132,6 +136,8 @@ export interface RadarRow {
   growth_multiplier: number;
   maturity_multiplier: number;
   curve_value_usd: number;
+  band_low_usd: number;
+  band_high_usd: number;
   /** 1 when the row is one of the snapshot's watchlist slugs, else 0. */
   watch: number;
 }
@@ -270,6 +276,19 @@ export function impliedValue(
   return { implied, curve: Math.max(1, Math.round(curve)), growthPct, growthMult, maturityMult, age };
 }
 
+/**
+ * The uncertainty band around one implied value, from the fit's own leave-one-out error:
+ * the launch plausibly lands between implied / factor and implied * factor. Every board row
+ * carries its band so the dashboard shows the range, not just the point estimate.
+ */
+export function impliedBand(implied: number, looFactor: number): { low: number; high: number } {
+  const factor = Math.max(1, looFactor);
+  return {
+    low: Math.max(1, Math.round(implied / factor)),
+    high: Math.max(1, Math.round(implied * factor)),
+  };
+}
+
 /** DefiLlama's version-marker rule: a name ending in a release is a pool of another protocol. */
 const VERSIONED = /\s(V\d+(\.\d+)?|v\d+(\.\d+)?|\d+\.\d+)$/;
 
@@ -347,6 +366,8 @@ export function buildBoard(snapshot: Snapshot, fit: CurveFit, model: ModelConsta
       growth_multiplier: round4(s.growthMult),
       maturity_multiplier: round4(s.maturityMult),
       curve_value_usd: s.curve,
+      band_low_usd: impliedBand(s.implied, fit.loo_median_factor).low,
+      band_high_usd: impliedBand(s.implied, fit.loo_median_factor).high,
       age_days: s.age,
     },
     farm_steps: farmSteps(s.p, s.age).map(stepText),
@@ -509,6 +530,8 @@ export function radarRow(row: BoardRow): RadarRow {
     growth_multiplier: row.model.growth_multiplier,
     maturity_multiplier: row.model.maturity_multiplier,
     curve_value_usd: row.model.curve_value_usd,
+    band_low_usd: row.model.band_low_usd,
+    band_high_usd: row.model.band_high_usd,
   };
 }
 
