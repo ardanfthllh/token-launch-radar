@@ -289,6 +289,13 @@ export function impliedBand(implied: number, looFactor: number): { low: number; 
   };
 }
 
+/** One row's band as a short display string, e.g. "$20.9M – $242.3M". */
+export function formatBand(band: { low: number; high: number }): string {
+  const short = (n: number): string =>
+    n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : `$${Math.round(n / 1e3)}K`;
+  return `${short(band.low)} – ${short(band.high)}`;
+}
+
 /** DefiLlama's version-marker rule: a name ending in a release is a pool of another protocol. */
 const VERSIONED = /\s(V\d+(\.\d+)?|v\d+(\.\d+)?|\d+\.\d+)$/;
 
