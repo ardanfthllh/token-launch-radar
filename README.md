@@ -25,6 +25,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot
 # open out/dashboard/index.html
 ```
 
+The frozen snapshot is committed at `input/snapshot.json` (DefiLlama protocol index, 14 Nov 2026); the grader supplies its own copy at `/input/snapshot.json`.
+
 ## Hand it in
 
 ```sh

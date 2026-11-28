@@ -14,6 +14,11 @@
 // contents; the grader hands the program an empty /output each run, and both runs must write the same
 // bytes, so nothing here depends on the time or on chance.
 //
+// Gate note: the program refuses to write anything when the board fails its own gate check
+// (boardIssue), so a broken board can never reach the dossier. The frozen snapshot the model is
+// fitted from is committed at input/snapshot.json, the same bytes the grader supplies at
+// /input/snapshot.json.
+//
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
 
