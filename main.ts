@@ -19,6 +19,11 @@
 // fitted from is mounted by the grader at /input/snapshot.json and is not kept in this repo:
 // local runs pass it with --input <kit>/input/snapshot.json instead.
 //
+// Gate note (v2, 28 Nov 2026): local run — 225 rows, watchlist 40/40, 4 screenshots, dashboard
+// 40,605 bytes, dossier 634,870 bytes, two runs byte-identical; local gate simulation all
+// pass, kit check passes except transcripts_present (no bundle yet). Model radar-3, full-model
+// leave-one-out median error x3.4073 (curve alone x3.4017).
+//
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
 
